@@ -1,0 +1,11 @@
+type,sev,n,trigger
+controlled,ok(<.05),5741,0.255
+controlled,mild .05-.10,432,0.794
+controlled,severe .10-.20,123,0.927
+controlled,extreme >.20,4,1.0
+real shift,ok(<.05),2354,0.206
+real shift,mild .05-.10,364,0.753
+real shift,severe .10-.20,487,0.838
+real shift,extreme >.20,1055,0.643
+"real, no shift",ok(<.05),3057,0.001
+"real, no shift",mild .05-.10,3,0.0

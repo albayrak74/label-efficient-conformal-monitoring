@@ -1,0 +1,13 @@
+budget,type,failing,n,label_free,always_audit,trigger_then_audit,sequential,seq_labels,labels_trigger
+20,controlled,False,5749,0.256,0.032,0.011,0.0,19.999,5.114
+20,controlled,True,551,0.826,0.29,0.254,0.021,19.917,16.515
+20,real shift,False,2355,0.206,0.033,0.01,0.0,19.999,4.127
+20,real shift,True,1905,0.713,0.718,0.492,0.393,17.303,14.268
+20,"real, no shift",False,3057,0.001,0.03,0.0,0.0,19.999,0.02
+20,"real, no shift",True,3,0.0,0.227,0.0,0.003,19.982,0.0
+50,controlled,False,5749,0.256,0.048,0.022,0.004,49.943,12.785
+50,controlled,True,551,0.826,0.456,0.406,0.174,47.346,41.289
+50,real shift,False,2355,0.206,0.049,0.02,0.004,49.947,10.318
+50,real shift,True,1905,0.713,0.866,0.612,0.706,30.008,35.669
+50,"real, no shift",False,3057,0.001,0.032,0.0,0.002,49.971,0.049
+50,"real, no shift",True,3,0.0,0.263,0.0,0.081,48.857,0.0

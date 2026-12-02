@@ -1,0 +1,127 @@
+alpha,kind,rule,type,det,fa
+0.1,Split-CP,forecast margin 0.01,controlled,0.944078947368421,0.2479892761394102
+0.1,Split-CP,forecast margin 0.01,real shift,0.7416020671834626,0.13003095975232198
+0.1,Split-CP,forecast margin 0.01,"real, no shift",1.0,0.03929273084479371
+0.1,Split-CP,forecast margin 0.025,controlled,0.8717105263157895,0.11796246648793565
+0.1,Split-CP,forecast margin 0.025,real shift,0.58656330749354,0.04024767801857585
+0.1,Split-CP,forecast margin 0.025,"real, no shift",0.0,0.0
+0.1,Split-CP,forecast margin 0.04,controlled,0.7368421052631579,0.04691689008042895
+0.1,Split-CP,forecast margin 0.04,real shift,0.4160206718346253,0.0
+0.1,Split-CP,forecast margin 0.04,"real, no shift",0.0,0.0
+0.1,Split-CP,disagreement ratio 1.1,controlled,0.8486842105263158,0.28150134048257375
+0.1,Split-CP,disagreement ratio 1.1,real shift,0.8578811369509044,0.21052631578947367
+0.1,Split-CP,disagreement ratio 1.1,"real, no shift",1.0,0.04518664047151277
+0.1,Split-CP,disagreement ratio 1.25,controlled,0.6217105263157895,0.10053619302949061
+0.1,Split-CP,disagreement ratio 1.25,real shift,0.6821705426356589,0.06191950464396285
+0.1,Split-CP,disagreement ratio 1.25,"real, no shift",0.0,0.0
+0.1,Split-CP,disagreement ratio 1.5,controlled,0.3190789473684211,0.028150134048257374
+0.1,Split-CP,disagreement ratio 1.5,real shift,0.4599483204134367,0.018575851393188854
+0.1,Split-CP,disagreement ratio 1.5,"real, no shift",0.0,0.0
+0.1,Split-CP,disagreement ratio 2.0,controlled,0.05263157894736842,0.002680965147453083
+0.1,Split-CP,disagreement ratio 2.0,real shift,0.3643410852713178,0.009287925696594427
+0.1,Split-CP,disagreement ratio 2.0,"real, no shift",0.0,0.0
+0.1,LW-CP,forecast margin 0.01,controlled,0.525,0.07227722772277227
+0.1,LW-CP,forecast margin 0.01,real shift,0.3798219584569733,0.10455764075067024
+0.1,LW-CP,forecast margin 0.01,"real, no shift",0.5,0.011811023622047244
+0.1,LW-CP,forecast margin 0.025,controlled,0.3,0.024752475247524754
+0.1,LW-CP,forecast margin 0.025,real shift,0.17804154302670624,0.02680965147453083
+0.1,LW-CP,forecast margin 0.025,"real, no shift",0.0,0.0
+0.1,LW-CP,forecast margin 0.04,controlled,0.175,0.005940594059405941
+0.1,LW-CP,forecast margin 0.04,real shift,0.11869436201780416,0.005361930294906166
+0.1,LW-CP,forecast margin 0.04,"real, no shift",0.0,0.0
+0.1,LW-CP,disagreement ratio 1.1,controlled,0.6,0.4396039603960396
+0.1,LW-CP,disagreement ratio 1.1,real shift,0.857566765578635,0.2975871313672922
+0.1,LW-CP,disagreement ratio 1.1,"real, no shift",0.0,0.047244094488188976
+0.1,LW-CP,disagreement ratio 1.25,controlled,0.35,0.24752475247524752
+0.1,LW-CP,disagreement ratio 1.25,real shift,0.6617210682492581,0.16353887399463807
+0.1,LW-CP,disagreement ratio 1.25,"real, no shift",0.0,0.0
+0.1,LW-CP,disagreement ratio 1.5,controlled,0.175,0.1099009900990099
+0.1,LW-CP,disagreement ratio 1.5,real shift,0.42729970326409494,0.10723860589812333
+0.1,LW-CP,disagreement ratio 1.5,"real, no shift",0.0,0.0
+0.1,LW-CP,disagreement ratio 2.0,controlled,0.025,0.016831683168316833
+0.1,LW-CP,disagreement ratio 2.0,real shift,0.3323442136498516,0.08579088471849866
+0.1,LW-CP,disagreement ratio 2.0,"real, no shift",0.0,0.0
+0.1,CQR,forecast margin 0.01,controlled,0.5074626865671642,0.13326551373346898
+0.1,CQR,forecast margin 0.01,real shift,0.41776315789473684,0.14532019704433496
+0.1,CQR,forecast margin 0.01,"real, no shift",,0.0
+0.1,CQR,forecast margin 0.025,controlled,0.2835820895522388,0.038657171922685654
+0.1,CQR,forecast margin 0.025,real shift,0.17763157894736842,0.07389162561576355
+0.1,CQR,forecast margin 0.025,"real, no shift",,0.0
+0.1,CQR,forecast margin 0.04,controlled,0.13432835820895522,0.00508646998982706
+0.1,CQR,forecast margin 0.04,real shift,0.09210526315789473,0.017241379310344827
+0.1,CQR,forecast margin 0.04,"real, no shift",,0.0
+0.1,CQR,disagreement ratio 1.1,controlled,0.746268656716418,0.4252288911495422
+0.1,CQR,disagreement ratio 1.1,real shift,0.8519736842105263,0.3472906403940887
+0.1,CQR,disagreement ratio 1.1,"real, no shift",,0.047058823529411764
+0.1,CQR,disagreement ratio 1.25,controlled,0.582089552238806,0.2288911495422177
+0.1,CQR,disagreement ratio 1.25,real shift,0.6578947368421053,0.20689655172413793
+0.1,CQR,disagreement ratio 1.25,"real, no shift",,0.0
+0.1,CQR,disagreement ratio 1.5,controlled,0.3582089552238806,0.09562563580874874
+0.1,CQR,disagreement ratio 1.5,real shift,0.39144736842105265,0.16009852216748768
+0.1,CQR,disagreement ratio 1.5,"real, no shift",,0.0
+0.1,CQR,disagreement ratio 2.0,controlled,0.16417910447761194,0.007121057985757884
+0.1,CQR,disagreement ratio 2.0,real shift,0.28289473684210525,0.14285714285714285
+0.1,CQR,disagreement ratio 2.0,"real, no shift",,0.0
+0.05,Split-CP,forecast margin 0.005,controlled,0.8839285714285714,0.3624733475479744
+0.05,Split-CP,forecast margin 0.005,real shift,0.7349397590361446,0.21693121693121692
+0.05,Split-CP,forecast margin 0.005,"real, no shift",,0.058823529411764705
+0.05,Split-CP,forecast margin 0.0125,controlled,0.8035714285714286,0.24733475479744135
+0.05,Split-CP,forecast margin 0.0125,real shift,0.5963855421686747,0.10846560846560846
+0.05,Split-CP,forecast margin 0.0125,"real, no shift",,0.0058823529411764705
+0.05,Split-CP,forecast margin 0.02,controlled,0.7410714285714286,0.18017057569296374
+0.05,Split-CP,forecast margin 0.02,real shift,0.4457831325301205,0.04497354497354497
+0.05,Split-CP,forecast margin 0.02,"real, no shift",,0.0
+0.05,Split-CP,disagreement ratio 1.1,controlled,0.8125,0.40191897654584224
+0.05,Split-CP,disagreement ratio 1.1,real shift,0.8795180722891566,0.2857142857142857
+0.05,Split-CP,disagreement ratio 1.1,"real, no shift",,0.047058823529411764
+0.05,Split-CP,disagreement ratio 1.25,controlled,0.625,0.2068230277185501
+0.05,Split-CP,disagreement ratio 1.25,real shift,0.6957831325301205,0.1402116402116402
+0.05,Split-CP,disagreement ratio 1.25,"real, no shift",,0.0
+0.05,Split-CP,disagreement ratio 1.5,controlled,0.35714285714285715,0.08315565031982942
+0.05,Split-CP,disagreement ratio 1.5,real shift,0.463855421686747,0.07936507936507936
+0.05,Split-CP,disagreement ratio 1.5,"real, no shift",,0.0
+0.05,Split-CP,disagreement ratio 2.0,controlled,0.07142857142857142,0.010660980810234541
+0.05,Split-CP,disagreement ratio 2.0,real shift,0.3674698795180723,0.0582010582010582
+0.05,Split-CP,disagreement ratio 2.0,"real, no shift",,0.0
+0.05,LW-CP,forecast margin 0.005,controlled,0.25,0.0838150289017341
+0.05,LW-CP,forecast margin 0.005,real shift,0.38489208633093525,0.1597222222222222
+0.05,LW-CP,forecast margin 0.005,"real, no shift",,0.027450980392156862
+0.05,LW-CP,forecast margin 0.0125,controlled,0.16666666666666666,0.03275529865125241
+0.05,LW-CP,forecast margin 0.0125,real shift,0.2302158273381295,0.0625
+0.05,LW-CP,forecast margin 0.0125,"real, no shift",,0.0
+0.05,LW-CP,forecast margin 0.02,controlled,0.16666666666666666,0.016377649325626204
+0.05,LW-CP,forecast margin 0.02,real shift,0.1510791366906475,0.018518518518518517
+0.05,LW-CP,forecast margin 0.02,"real, no shift",,0.0
+0.05,LW-CP,disagreement ratio 1.1,controlled,0.5833333333333334,0.4441233140655106
+0.05,LW-CP,disagreement ratio 1.1,real shift,0.8705035971223022,0.36574074074074076
+0.05,LW-CP,disagreement ratio 1.1,"real, no shift",,0.047058823529411764
+0.05,LW-CP,disagreement ratio 1.25,controlled,0.4166666666666667,0.24951830443159922
+0.05,LW-CP,disagreement ratio 1.25,real shift,0.6546762589928058,0.2361111111111111
+0.05,LW-CP,disagreement ratio 1.25,"real, no shift",,0.0
+0.05,LW-CP,disagreement ratio 1.5,controlled,0.25,0.11078998073217726
+0.05,LW-CP,disagreement ratio 1.5,real shift,0.39568345323741005,0.1712962962962963
+0.05,LW-CP,disagreement ratio 1.5,"real, no shift",,0.0
+0.05,LW-CP,disagreement ratio 2.0,controlled,0.0,0.017341040462427744
+0.05,LW-CP,disagreement ratio 2.0,real shift,0.29856115107913667,0.1412037037037037
+0.05,LW-CP,disagreement ratio 2.0,"real, no shift",,0.0
+0.05,CQR,forecast margin 0.005,controlled,0.25,0.1702127659574468
+0.05,CQR,forecast margin 0.005,real shift,0.48314606741573035,0.18961625282167044
+0.05,CQR,forecast margin 0.005,"real, no shift",,0.0
+0.05,CQR,forecast margin 0.0125,controlled,0.125,0.06286266924564797
+0.05,CQR,forecast margin 0.0125,real shift,0.18726591760299627,0.10609480812641084
+0.05,CQR,forecast margin 0.0125,"real, no shift",,0.0
+0.05,CQR,forecast margin 0.02,controlled,0.0625,0.0183752417794971
+0.05,CQR,forecast margin 0.02,real shift,0.11610486891385768,0.060948081264108354
+0.05,CQR,forecast margin 0.02,"real, no shift",,0.0
+0.05,CQR,disagreement ratio 1.1,controlled,0.6875,0.44197292069632493
+0.05,CQR,disagreement ratio 1.1,real shift,0.8614232209737828,0.3837471783295711
+0.05,CQR,disagreement ratio 1.1,"real, no shift",,0.047058823529411764
+0.05,CQR,disagreement ratio 1.25,controlled,0.5625,0.24661508704061896
+0.05,CQR,disagreement ratio 1.25,real shift,0.651685393258427,0.24830699774266365
+0.05,CQR,disagreement ratio 1.25,"real, no shift",,0.0
+0.05,CQR,disagreement ratio 1.5,controlled,0.375,0.10831721470019343
+0.05,CQR,disagreement ratio 1.5,real shift,0.3707865168539326,0.19187358916478556
+0.05,CQR,disagreement ratio 1.5,"real, no shift",,0.0
+0.05,CQR,disagreement ratio 2.0,controlled,0.1875,0.014506769825918761
+0.05,CQR,disagreement ratio 2.0,real shift,0.2546816479400749,0.17155756207674944
+0.05,CQR,disagreement ratio 2.0,"real, no shift",,0.0
