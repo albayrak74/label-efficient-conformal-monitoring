@@ -21,9 +21,11 @@ code/run_monitor.py : runs one design and writes results/raw/<design>.csv
 results/raw/        : one CSV per design (43 files, 13 620 rows in total).
 code/new_analyses.py: adds the two new designs to the batch table, computes the level of the exact audit under sampling without replacement
   and simulates the sequential betting audit (budgets 20, 50, 100; 300 draws per batch); writes results/tables/all_batches_v5.csv.
+  It is kept as a record of how that table was built: it reads intermediate files of the original run (tables/, results_new/) that are not
+  part of this repository, so it is not needed for, and not run in, the steps below; its output is provided.
 code/protocols.py   : label-budget protocols (Section 3.4 and 4.6, Table 10, Fig. 7) and the audit level for every audit size up to 400.
 code/final_tables.py: summary tables (results/tables/T2-T8) and statistics; code/stats_ci.py: bootstrap intervals, Holm-corrected tests and
-  audit-size power (T9); code/make_tables.py: tables of the paper; code/figures.py: Figs. 1-6 and 8 (python figures.py en).
+  audit-size power (T9); code/make_tables.py: tables of the paper; code/figures.py: Figs. 1-6 and 9 (python figures.py en; the decision flow, Fig. 9 of the paper, is written as Fig7.png).
 Reproducing the tables and figures from the raw files (tested in a clean copy of this folder; run from code/):
   1. python build_batches.py            -> results/tables/batches_rebuilt.csv (identical to all_batches_v5.csv up to row order)
   2. copy results/tables/batches_rebuilt.csv to code/v4_all.csv
