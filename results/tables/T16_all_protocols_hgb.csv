@@ -1,0 +1,12 @@
+m,protocol,B_mild,B_severe,B_extreme,B_fa,B_labels,R_mild,R_severe,R_extreme,R_fa,R_labels,N_fa,N_labels
+20.0,Exact audit of every batch,0.224,0.493,,0.031,20.0,0.243,0.564,0.96,0.031,20.0,0.03,20.0
+20.0,Prediction-powered audit of every batch,0.24,0.518,,0.027,20.0,0.17,0.458,0.935,0.018,20.0,0.016,20.0
+20.0,Importance-sampled betting audit of every batch,0.024,0.131,,0.001,20.0,0.008,0.058,0.618,0.0,20.0,0.0,20.0
+20.0,Sequential betting audit of every batch,0.01,0.056,,0.0,19.992,0.011,0.087,0.742,0.0,18.432,0.0,19.999
+20.0,"Warning, then exact audit with reallocated labels",0.272,0.593,,0.018,14.076,0.349,0.724,0.624,0.019,25.055,0.003,2.012
+50.0,Exact audit of every batch,0.386,0.816,,0.043,50.0,0.47,0.859,0.998,0.048,50.0,0.033,50.0
+50.0,Prediction-powered audit of every batch,0.483,0.817,,0.052,50.0,0.413,0.832,0.997,0.035,50.0,0.03,50.0
+50.0,Importance-sampled betting audit of every batch,0.126,0.499,,0.004,50.0,0.069,0.372,0.953,0.002,50.0,0.001,50.0
+50.0,Sequential betting audit of every batch,0.11,0.438,,0.004,49.737,0.115,0.538,0.981,0.003,40.121,0.002,49.967
+50.0,"Warning, then exact audit with reallocated labels",0.511,0.876,,0.035,32.484,0.572,0.861,0.637,0.036,62.659,0.003,5.029
+,Planned exact audit of every batch (80% power at a five-point loss),0.886,1.0,,0.094,179.933,0.957,1.0,1.0,0.116,219.5,0.055,219.5

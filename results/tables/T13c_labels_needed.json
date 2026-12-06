@@ -1,0 +1,23 @@
+{
+ "B_mild": 70,
+ "B_severe": 55,
+ "R_mild": 70,
+ "R_severe": 40,
+ "protocol_labels_B": 32.3,
+ "protocol_labels_R": 63.1,
+ "protocol_labels_N": 5.1,
+ "protocol": {
+  "B_mild": 0.523,
+  "B_severe": 0.881,
+  "B_extreme": NaN,
+  "B_fa": 0.033,
+  "B_labels": 32.311,
+  "R_mild": 0.59,
+  "R_severe": 0.823,
+  "R_extreme": 0.678,
+  "R_fa": 0.039,
+  "R_labels": 63.09,
+  "N_fa": 0.003,
+  "N_labels": 5.089
+ }
+}

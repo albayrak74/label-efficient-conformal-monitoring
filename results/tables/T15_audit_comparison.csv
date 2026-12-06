@@ -1,0 +1,9 @@
+m,audit,B_mild,B_severe,B_extreme,B_fa,R_mild,R_severe,R_extreme,R_fa,N_fa,boundary_rate,boundary_n
+20,Exact uniform audit,0.227,0.495,,0.033,0.243,0.564,0.96,0.031,0.03,0.02,1162
+20,Prediction-powered audit (cell predictor),0.188,0.488,,0.02,0.157,0.447,0.937,0.015,0.015,0.01,1162
+20,Prediction-powered audit (learned predictor),0.24,0.518,,0.027,0.17,0.458,0.935,0.018,0.016,0.011,1162
+20,Importance-sampled betting audit,0.024,0.131,,0.001,0.008,0.058,0.618,0.0,0.0,0.0,1162
+50,Exact uniform audit,0.383,0.74,,0.048,0.47,0.859,0.998,0.048,0.033,0.018,1162
+50,Prediction-powered audit (cell predictor),0.458,0.831,,0.046,0.417,0.839,0.998,0.033,0.027,0.013,1162
+50,Prediction-powered audit (learned predictor),0.483,0.817,,0.052,0.413,0.832,0.997,0.035,0.03,0.014,1162
+50,Importance-sampled betting audit,0.126,0.499,,0.004,0.069,0.372,0.953,0.002,0.001,0.0,1162
