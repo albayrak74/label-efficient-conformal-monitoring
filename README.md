@@ -1,8 +1,6 @@
-# Label-efficient monitoring of conformal prediction intervals
+# Monitoring conformal regression intervals with a label budget
 
-Code and per-batch results for the manuscript
-
-> Albayrak M. Warning-guided label allocation for monitoring conformal prediction intervals of machine learning regression models under distribution shift (submitted).
+Code and per-batch results for a study of label-budgeted monitoring of conformal regression intervals under distribution shift (manuscript under review; the reference will be added on publication).
 
 The repository holds the scripts that run the experiments, the raw per-batch result files (43 designs, 13 620 evaluations) and the summary tables.
 
@@ -41,7 +39,7 @@ Run with OMP_NUM_THREADS=1 when several designs are run in parallel. Data are do
 Requirements: Python 3.13, scikit-learn 1.9, PyTorch 2.15, openml, pandas, scipy, matplotlib
 ```
 
-## Comparison with alternative monitors (Section 4.7, Tables 11-12, Fig. 8)
+## Comparison with alternative monitors (Section 4.7, Tables 12-13, Fig. 8)
 
 ```
 code/compare.py       : re-runs every design for the three procedures on gradient boosting with the same splits, seeds and models
@@ -55,12 +53,31 @@ code/compare_tables.py: A: planned exact audit (80% power at a five-point loss: 
                            exact audit of every batch needs to match the reallocating protocol -> results/tables/T13*.csv/.json
                         B: reproducibility check against results/raw (coverage, joint forecast and disagreement ratio agree to 3e-13),
                            forecast comparison (T14) and audit comparison (T15) -> results/tables/T14_*, T15_*, compare_batches.csv
-                        C: all ways of spending labels on the same batches (Table 12 of the paper) -> results/tables/T16_all_protocols_hgb.csv
+                        C: earlier comparison of all ways of spending labels on the same batches -> results/tables/T16_all_protocols_hgb.csv
     python compare_tables.py A; python compare_tables.py B; python compare_tables.py C
 code/fig9_compare.py  : Fig. 8 of the paper -> code/paper/fig_en/Fig9_compare.png
 ```
 The ARFF file of OpenML data set 46297 (Seoul bike sharing) is no longer served by OpenML (HTTP 404); compare.py reads the identical
 parquet copy https://data.openml.org/datasets/0004/46297/dataset_46297.pq placed in ../../data/seoul_46297.pq.
+
+## Further comparisons: calibrated estimator, PPI++, hybrid protocol, disjoint streams (Sections 3.4, 3.6, 4.6, 4.7; Tables 10-13, Fig. 8)
+
+```
+code/compare2.py       : re-runs the designs for the three procedures on gradient boosting (same splits and seeds as compare.py) and adds
+                         - the learned error estimator with cross-fitted isotonic calibration (CalibratedClassifierCV, cv = 5),
+                         - power-tuned prediction-powered audits (PPI++) with the calibrated and the cell-based predictors of misses,
+                         - the importance-sampled betting audit with the cell-based proposal and bet cap 0.9/alpha (m = 20 and 50),
+                         - for the 19 CTR23 tasks with a test part of at least 1000 points, disjoint streams of ten batches with
+                           1 or 2 feature-tail batches or 1, 3 or 5 high-noise batches in ten (two streams per setting and seed).
+    python compare2.py ctr <OpenML task id> | bike | pm25 | metro | seoul | cal | kings | beijing_ms | appliances
+                         -> results/compare2/<design>.csv and results/compare2/streams_ctr_<id>.csv
+code/hybrid.py         : hybrid protocol (every quiet batch audited with 5, 10 or 15 labels, rest reallocated) -> results/tables/T17_hybrid.csv
+code/compare2_tables.py: T17b (hybrid, HGB and all procedures), T18 (calibrated estimator, Table 12), T19 (all ways of spending labels,
+                         Table 13), T20 (disjoint streams, Table 11), T21 (cluster bootstrap over tasks/data sets), T22 (false alarms on
+                         batches whose coverage reached the target), T23 (failing batches per loss band), T24 (batches with N >= 200)
+    python hybrid.py; python compare2_tables.py; python fig9_compare.py
+```
+Exact package versions are listed in requirements.txt.
 
 ## Licence
 
