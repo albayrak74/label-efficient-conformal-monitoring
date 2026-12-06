@@ -1,0 +1,19 @@
+alpha,procedure,setting,batches,failing,mae_joint,mae_learned,mae_calibrated,auroc_joint,auroc_calibrated,det_calibrated,fa_calibrated
+0.1,Split-CP/HGB,Benchmark,525,156,0.022,0.044,0.022,0.918,0.903,0.891,0.22
+0.1,Split-CP/HGB,Real shift,355,199,0.139,0.17,0.145,0.853,0.79,0.764,0.096
+0.1,Split-CP/HGB,"Real, no shift",255,1,0.011,0.035,0.01,1.0,1.0,,0.0
+0.1,LW-CP/HGB,Benchmark,525,14,0.02,0.044,0.018,0.649,0.732,0.571,0.25
+0.1,LW-CP/HGB,Real shift,355,184,0.162,0.199,0.167,0.732,0.515,0.69,0.129
+0.1,LW-CP/HGB,"Real, no shift",255,1,0.012,0.047,0.012,0.524,0.382,,0.0
+0.1,CQR/HGB,Benchmark,525,43,0.021,0.051,0.021,0.682,0.721,0.651,0.226
+0.1,CQR/HGB,Real shift,355,148,0.137,0.169,0.139,0.644,0.631,0.655,0.237
+0.1,CQR/HGB,"Real, no shift",255,0,0.012,0.045,0.012,,,,0.0
+0.05,Split-CP/HGB,Benchmark,525,57,0.016,0.031,0.016,0.768,0.713,0.825,0.333
+0.05,Split-CP/HGB,Real shift,355,162,0.11,0.133,0.111,0.79,0.742,0.784,0.249
+0.05,Split-CP/HGB,"Real, no shift",255,0,0.008,0.027,0.007,,,,0.008
+0.05,LW-CP/HGB,Benchmark,525,7,0.013,0.03,0.013,0.507,0.432,,0.263
+0.05,LW-CP/HGB,Real shift,355,152,0.137,0.164,0.14,0.686,0.548,0.711,0.241
+0.05,LW-CP/HGB,"Real, no shift",255,0,0.009,0.037,0.009,,,,0.0
+0.05,CQR/HGB,Benchmark,525,8,0.014,0.034,0.014,0.262,0.233,,0.284
+0.05,CQR/HGB,Real shift,355,128,0.106,0.131,0.107,0.603,0.505,0.633,0.3
+0.05,CQR/HGB,"Real, no shift",255,0,0.009,0.036,0.009,,,,0.0

@@ -1,0 +1,4 @@
+type,ok,mild,severe,extreme
+controlled,5741.0,432.0,123.0,4.0
+real shift,2354.0,364.0,487.0,1055.0
+"real, no shift",3057.0,3.0,,

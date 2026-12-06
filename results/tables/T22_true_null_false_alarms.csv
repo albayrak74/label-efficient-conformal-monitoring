@@ -1,0 +1,19 @@
+protocol,type,n,rate
+"Exact audit, 20",controlled,3095,0.0103
+"Exact audit, 20",real shift,1343,0.0099
+"Exact audit, 20","real, no shift",1629,0.0169
+"Exact audit, 50",controlled,3095,0.007
+"Exact audit, 50",real shift,1343,0.007
+"Exact audit, 50","real, no shift",1629,0.012
+"Reallocated, 50",controlled,3095,0.0012
+"Reallocated, 50",real shift,1343,0.0012
+"Reallocated, 50","real, no shift",1629,0.0012
+"Hybrid-15, 50",controlled,3095,0.0084
+"Hybrid-15, 50",real shift,1343,0.008
+"Hybrid-15, 50","real, no shift",1629,0.0146
+"Sequential, 50",controlled,3095,0.0003
+"Sequential, 50",real shift,1343,0.0002
+"Sequential, 50","real, no shift",1629,0.0005
+Planned exact audit,controlled,3095,0.0039
+Planned exact audit,real shift,1343,0.0036
+Planned exact audit,"real, no shift",1629,0.0028
