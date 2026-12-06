@@ -1,4 +1,4 @@
-"""Comparison with alternative monitors at equal label budgets (Section 4.7 of the Evolving Systems version).
+"""Comparison with alternative monitors at equal label budgets (Section 4.7 of the paper).
 
 Re-runs the designs of run_monitor.py with the same splits and seeds for the three procedures built on gradient boosting
 (Split-CP/HGB, LW-CP/HGB, CQR/HGB) and keeps point-level information, so that monitors needing more than batch summaries

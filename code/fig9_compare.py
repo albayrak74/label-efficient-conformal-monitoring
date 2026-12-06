@@ -1,4 +1,4 @@
-"""Fig. 9 (Evolving Systems version): detection of 5-10-point losses against labels per batch for all ways of spending labels,
+"""Fig. 8 of the paper: detection of 5-10-point losses against labels per batch for all ways of spending labels,
 three gradient-boosting procedures, both targets. Input: results/tables/compare_batches.csv, all_batches_v5.csv"""
 import numpy as np, pandas as pd, matplotlib, os, sys
 matplotlib.use("Agg"); import matplotlib.pyplot as plt

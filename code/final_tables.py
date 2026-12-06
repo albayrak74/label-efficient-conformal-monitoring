@@ -1,7 +1,8 @@
 """final tables and statistics from v4_all.csv -> paper/tab/*.csv, paper/stats.json"""
-import json, numpy as np, pandas as pd
+import json, os, numpy as np, pandas as pd
 from scipy.stats import wilcoxon, spearmanr
 from sklearn.metrics import roc_auc_score
+os.makedirs("paper/tab", exist_ok=True)
 d = pd.read_csv("v4_all.csv")
 d["base"] = d.method.str.split("/").str[1]
 names = {"bike": "Bike sharing 2012", "pm25": "Beijing PM2.5 2014", "metro": "Metro traffic 2017-18", "seoul": "Seoul bike Jun-Nov 2018",

@@ -1,6 +1,6 @@
-"""Comparison tables for Section 4.7 (Evolving Systems version).
+"""Comparison tables for Section 4.7 of the paper.
 Part A uses the batch table of the paper (results/tables/all_batches_v5.csv, all six procedures):
-  * planned uniform audit in the manner of a label-budget design for an exact coverage test (Moussa 2026): every batch receives the
+  * planned uniform audit in the manner of a label-budget design for an exact coverage test (Moussa 2027): every batch receives the
     number of labels that gives the exact one-sided test 80% power against a loss of five points;
   * labels that uniform auditing needs to match the detection of the reallocating protocol.
 Part B uses the point-level re-run (results/compare/*.csv, written by compare.py; three gradient-boosting procedures):
@@ -131,7 +131,7 @@ if "A" not in sys.argv[1:]:
     c.to_csv(OUT + "compare_batches.csv", index=False)
 
 if "C" in sys.argv[1:] or len(sys.argv) == 1:
-    # Table 13 of the paper: all ways of spending labels on the same batches (three gradient-boosting procedures, both targets)
+    # Table 12 of the paper: all ways of spending labels on the same batches (three gradient-boosting procedures, both targets)
     c = pd.read_csv(OUT + "compare_batches.csv")
     key = ["data", "seed", "alpha", "batch", "method"]
     x = c.merge(d[key + ["set", "w_lf", "a20", "a50", "s20", "s50", "u20", "u50"]], on=key, suffixes=("", "_d"))

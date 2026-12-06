@@ -1,6 +1,6 @@
 """Label-budget protocols (Section 3.4, Section 4.6, Table 10, Fig. 7).
-Input: ../tables_new/all_batches_v5.csv (written by new_analyses.py). Output: tables_new/T11_*.csv, T_trigger_audit_sweep.csv,
-T_trigger_by_severity.csv, T_level_allm.csv and paper/fig_en/Fig8.png (Fig. 7 of the paper)."""
+Input: ../results/tables/all_batches_v5.csv. Output: ../results/tables/T11_*.csv, T12_protocol_robustness.csv, T_trigger_audit_sweep.csv,
+T_trigger_by_severity.csv, T_level_allm.csv and paper/fig_en/Fig7_protocols.png (Fig. 7 of the paper)."""
 import functools, numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from scipy.stats import binom, hypergeom

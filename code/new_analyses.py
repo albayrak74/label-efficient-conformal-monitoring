@@ -1,4 +1,4 @@
-"""PAA revision: (1) add two new real-shift designs, (2) trigger-then-audit protocol,
+"""Additional analyses: (1) add two new real-shift designs, (2) trigger-then-audit protocol,
 (3) sequential (betting) audits without replacement, (4) exact level of the binomial audit
 under sampling without replacement. Writes tables_new/*.csv and tables_new/stats_new.json"""
 import json, numpy as np, pandas as pd
