@@ -131,7 +131,7 @@ if "A" not in sys.argv[1:]:
     c.to_csv(OUT + "compare_batches.csv", index=False)
 
 if "C" in sys.argv[1:] or len(sys.argv) == 1:
-    # Table 12 of the paper: all ways of spending labels on the same batches (three gradient-boosting procedures, both targets)
+    # earlier comparison (superseded by compare2_tables.py): all ways of spending labels on the same batches (three gradient-boosting procedures, both targets)
     c = pd.read_csv(OUT + "compare_batches.csv")
     key = ["data", "seed", "alpha", "batch", "method"]
     x = c.merge(d[key + ["set", "w_lf", "a20", "a50", "s20", "s50", "u20", "u50"]], on=key, suffixes=("", "_d"))
