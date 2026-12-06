@@ -2,7 +2,7 @@
 
 Code and per-batch results for the manuscript
 
-> Albayrak M. Label-efficient monitoring of conformal prediction intervals for machine learning regression under distribution shift.
+> Albayrak M. Warning-guided label allocation for monitoring conformal prediction intervals of machine learning regression models under distribution shift (submitted).
 
 The repository holds the scripts that run the experiments, the raw per-batch result files (43 designs, 13 620 evaluations) and the summary tables.
 
@@ -38,6 +38,31 @@ In the result files, type = controlled denotes all benchmark batches (exchangeab
 Run with OMP_NUM_THREADS=1 when several designs are run in parallel. Data are downloaded from OpenML at run time (except the appliances file).
 Requirements: Python 3.13, scikit-learn 1.9, PyTorch 2.15, openml, pandas, scipy, matplotlib
 ```
+
+## Comparison with alternative monitors (Section 4.7, Tables 11-12, Fig. 8)
+
+```
+code/compare.py       : re-runs every design for the three procedures on gradient boosting with the same splits, seeds and models
+                        (the random generator is advanced exactly as in run_monitor.py) and keeps point-level information for
+                        - a learned error estimator (classifier of the miss indicator trained on the calibration sample),
+                        - a prediction-powered audit (m uniform labels + predicted misses on the whole batch, one-sided z-test),
+                        - an importance-sampled betting audit (defensive proposal, Horvitz-Thompson increments, Ville threshold 20).
+    python compare.py ctr <OpenML task id> | bike | pm25 | metro | seoul | cal | kings | beijing_ms | appliances
+                        -> results/compare/<design>.csv (43 files, 6810 rows). Takes about 20 minutes on two CPU cores.
+code/compare_tables.py: A: planned exact audit (80% power at a five-point loss: 270 labels at 0.90, 169 at 0.95) and the labels an
+                           exact audit of every batch needs to match the reallocating protocol -> results/tables/T13*.csv/.json
+                        B: reproducibility check against results/raw (coverage, joint forecast and disagreement ratio agree to 3e-13),
+                           forecast comparison (T14) and audit comparison (T15) -> results/tables/T14_*, T15_*, compare_batches.csv
+                        C: all ways of spending labels on the same batches (Table 12 of the paper) -> results/tables/T16_all_protocols_hgb.csv
+    python compare_tables.py A; python compare_tables.py B; python compare_tables.py C
+code/fig9_compare.py  : Fig. 8 of the paper -> code/paper/fig_en/Fig9_compare.png
+```
+The ARFF file of OpenML data set 46297 (Seoul bike sharing) is no longer served by OpenML (HTTP 404); compare.py reads the identical
+parquet copy https://data.openml.org/datasets/0004/46297/dataset_46297.pq placed in ../../data/seoul_46297.pq.
+
+## Licence
+
+MIT (see LICENSE).
 
 ## Contact
 
