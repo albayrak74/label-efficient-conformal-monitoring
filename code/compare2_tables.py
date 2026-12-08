@@ -52,7 +52,7 @@ for m in (20, 50):
         k = c[c.true >= c["T"]]; r["true_null_rate"] = k[col].mean(); rows.append(r)
 T19 = pd.DataFrame(rows); T19.round(3).to_csv(OUT + "T19_audits_round2.csv", index=False); print(T19.round(3).to_string())
 
-# ---------------------------------------------------------------- hybrid protocol on the HGB batches (Table 12) and on all six procedures
+# ---------------------------------------------------------------- hybrid protocol on the HGB batches (Table 9) and on all six procedures
 x = c.merge(d[key + ["set", "w_lf"]], on=key, suffixes=("", "_d")); x["set"] = x["set_d"]
 x["sev"] = pd.cut(x["T"] - x.true, [-1, .05, .10, .20, 1], labels=["ok", "mild", "severe", "extreme"])
 hy = []

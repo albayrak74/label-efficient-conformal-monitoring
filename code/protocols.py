@@ -1,4 +1,4 @@
-"""Label-budget protocols (Section 3.4, Section 4.6, Table 10, Fig. 7).
+"""Label-budget protocols (Section 3.4, Section 4.6, Table 7, Fig. 7).
 Input: ../results/tables/all_batches_v5.csv. Output: ../results/tables/T11_*.csv, T12_protocol_robustness.csv, T_trigger_audit_sweep.csv,
 T_trigger_by_severity.csv, T_level_allm.csv and paper/fig_en/Fig7_protocols.png (Fig. 7 of the paper)."""
 import functools, numpy as np, pandas as pd, matplotlib
@@ -57,7 +57,7 @@ for m in (20, 50):
             out.append(dict(m=m, q=f"always@same({q})", type=t, sev=str(s), alarm=g.alarm.mean(), labels=g.labels.mean()))
 pd.DataFrame(out).round(3).to_csv(OUT + "T_trigger_audit_sweep.csv", index=False)
 
-# Table 10
+# Table 7
 rows = []
 for m in (20, 50):
     v = realloc(d, d.w_lf, m, q=.1); lab = v.groupby(G).labels.transform("mean")

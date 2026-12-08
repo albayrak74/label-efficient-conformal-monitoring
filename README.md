@@ -21,7 +21,7 @@ code/new_analyses.py: adds the two new designs to the batch table, computes the 
   and simulates the sequential betting audit (budgets 20, 50, 100; 300 draws per batch); writes results/tables/all_batches_v5.csv.
   It is kept as a record of how that table was built: it reads intermediate files of the original run (tables/, results_new/) that are not
   part of this repository, so it is not needed for, and not run in, the steps below; its output is provided.
-code/protocols.py   : label-budget protocols (Section 3.4 and 4.6, Table 10, Fig. 7) and the audit level for every audit size up to 400.
+code/protocols.py   : label-budget protocols (Section 3.4 and 4.6, Table 7, Fig. 7) and the audit level for every audit size up to 400.
 code/final_tables.py: summary tables (results/tables/T2-T8) and statistics; code/stats_ci.py: bootstrap intervals, Holm-corrected tests and
   audit-size power (T9); code/make_tables.py: tables of the paper; code/figures.py: Figs. 1-6 and 9 (python figures.py en; the decision flow, Fig. 9 of the paper, is written as Fig7.png).
 Reproducing the tables and figures from the raw files (tested in a clean copy of this folder; run from code/):
@@ -39,7 +39,7 @@ Run with OMP_NUM_THREADS=1 when several designs are run in parallel. Data are do
 Requirements: Python 3.13, scikit-learn 1.9, PyTorch 2.15, openml, pandas, scipy, matplotlib
 ```
 
-## Comparison with alternative monitors (Section 4.7, Tables 12-13, Fig. 8)
+## Comparison with alternative monitors (Section 4.7, Table 9 and Table S4 of Online Resource 1, Fig. 8)
 
 ```
 code/compare.py       : re-runs every design for the three procedures on gradient boosting with the same splits, seeds and models
@@ -60,7 +60,7 @@ code/fig9_compare.py  : Fig. 8 of the paper -> code/paper/fig_en/Fig9_compare.pn
 The ARFF file of OpenML data set 46297 (Seoul bike sharing) is no longer served by OpenML (HTTP 404); compare.py reads the identical
 parquet copy https://data.openml.org/datasets/0004/46297/dataset_46297.pq placed in ../../data/seoul_46297.pq.
 
-## Further comparisons: calibrated estimator, PPI++, hybrid protocol, disjoint streams (Sections 3.4, 3.6, 4.6, 4.7; Tables 10-13, Fig. 8)
+## Further comparisons: calibrated estimator, PPI++, hybrid protocol, disjoint streams (Sections 3.4, 3.6, 4.6, 4.7; Tables 7-9, Table S4, Fig. 8)
 
 ```
 code/compare2.py       : re-runs the designs for the three procedures on gradient boosting (same splits and seeds as compare.py) and adds
@@ -72,12 +72,54 @@ code/compare2.py       : re-runs the designs for the three procedures on gradien
     python compare2.py ctr <OpenML task id> | bike | pm25 | metro | seoul | cal | kings | beijing_ms | appliances
                          -> results/compare2/<design>.csv and results/compare2/streams_ctr_<id>.csv
 code/hybrid.py         : hybrid protocol (every quiet batch audited with 5, 10 or 15 labels, rest reallocated) -> results/tables/T17_hybrid.csv
-code/compare2_tables.py: T17b (hybrid, HGB and all procedures), T18 (calibrated estimator, Table 12), T19 (all ways of spending labels,
-                         Table 13), T20 (disjoint streams, Table 11), T21 (cluster bootstrap over tasks/data sets), T22 (false alarms on
+code/compare2_tables.py: T17b (hybrid, HGB and all procedures), T18 (calibrated estimator, Table S4), T19 (all ways of spending labels,
+                         Table 9), T20 (disjoint streams, Table 8), T21 (cluster bootstrap over tasks/data sets), T22 (false alarms on
                          batches whose coverage reached the target), T23 (failing batches per loss band), T24 (batches with N >= 200)
     python hybrid.py; python compare2_tables.py; python fig9_compare.py
 ```
+## Third round: test martingales, prediction-powered audits inside the protocol, Proposition 2 (Sections 3.4, 3.8, 4.6, 4.7; Table 9)
+
+```
+code/compare3.py       : re-runs the designs for the three procedures on gradient boosting (same splits, seeds and models) and records
+                         - an unweighted conformal test martingale on the audit labels (m = 20, 50; mixture of power calibrators, alarm at 20),
+                         - a weighted conformal test martingale in the manner of WATCH (likelihood ratio batch/calibration from a domain
+                           classifier on the unlabelled inputs, one weight function per batch),
+                         - the power-tuned prediction-powered audit with cell-based predictions and the simulated exact audit for
+                           5 to 400 labels (used inside the hybrid protocol).
+    python compare3.py ctr <OpenML task id> | bike | pm25 | metro | seoul | cal | kings | beijing_ms | appliances
+                         -> results/compare3/<design>.csv (43 files, 6810 rows; about 35 minutes on two CPU cores)
+code/compare3_tables.py: T26 (test martingales against the exact audit), T27 (prediction-powered audits inside the hybrid protocol)
+code/prop2.py          : Proposition 2: break-even sensitivity of the warning and plug-in prediction of the gain of the hybrid protocol
+                         against the observed gain -> results/tables/T25_prop2.csv
+    gunzip -k results/tables/compare_batches.csv.gz; python compare3_tables.py; python prop2.py
+```
+
+## Fourth round: out-of-sample check of Proposition 2 (Section 4.6)
+
+```
+code/prop2_holdout.py  : estimates s, the mean labels of a flagged failing batch and the power curve on one half of the batches
+                         (split by seed, 0/2/4 against 1/3, or by alternate data sets) and compares the predicted gain of the
+                         hybrid protocol with the gain observed on the other half, in both directions -> results/tables/T28_prop2_holdout.csv
+    gunzip -k results/tables/all_batches_v5.csv.gz; python prop2_holdout.py
+```
 Exact package versions are listed in requirements.txt.
+
+## Tables of the paper and the files that hold them
+
+```
+Table 4  (coverage and failing batches, 0.90)        results/tables/T2_coverage_90.csv   (0.95: T2_coverage_95.csv)
+Table 5  (forecast error, 0.90)                      results/tables/T3_mae_90.csv        (0.95: T3_mae_95.csv)
+Table 6  (ranking and flagging, 0.90)                results/tables/T4_detection_90.csv  (0.95: T4_detection_95.csv)
+Table 7  (label-budget protocols incl. hybrid)       results/tables/T11_protocols_equal_budget.csv, T17_hybrid.csv
+Table 8  (disjoint ten-batch streams)                results/tables/T20_disjoint_streams.csv
+Table 9  (ways of spending labels, same batches)     results/tables/T19_audits_round2.csv, T26_test_martingales.csv, T27_ppi_in_protocol.csv
+Table S1 (threshold sensitivity, audit size)         results/tables/T8_sensitivity.csv, T9_audit_size.csv
+Table S2 (real data sets)                            results/tables/T5_realsets_90.csv   (0.95: T5_realsets_95.csv)
+Table S3 (repair of flagged batches)                 results/tables/T6_repair_90.csv     (0.95: T6_repair_95.csv)
+Table S4 (calibrated learned error estimator)        results/tables/T18_forecast_calibrated.csv
+Proposition 2 (in-sample and out-of-sample checks)   results/tables/T25_prop2.csv, T28_prop2_holdout.csv
+```
+Tables 1-3 and 10 of the paper are descriptive and are not computed. Tables S1-S4 are given in Online Resource 1 of the paper.
 
 ## Licence
 
